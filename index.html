@@ -71,7 +71,7 @@ button{font:inherit;cursor:pointer}
 </style>
 <section class="wrap" aria-label="Two clocks">
   <div class="clocks">
-    <div class="clk"><svg viewBox="0 0 100 100" id="c-her" aria-hidden="true"></svg><b id="t-her">–</b><small>you, Sunshine Coast</small></div>
+    <div class="clk"><svg viewBox="0 0 100 100" id="c-her" aria-hidden="true"></svg><b id="t-her">–</b><small>you, Australia</small></div>
     <div class="thread hand">♥<span>5 hours</span></div>
     <div class="clk"><svg viewBox="0 0 100 100" id="c-me" aria-hidden="true"></svg><b id="t-me">–</b><small>me, India</small></div>
   </div>
@@ -137,7 +137,7 @@ button{font:inherit;cursor:pointer}
   let s='';for(let i=0;i<40;i++)s+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*4).toFixed(2)}s"></i>`;
   el('sky').innerHTML=s;
 
-  const BDAY=Date.UTC(2026,11,12,14,0,0); // 13 Dec 00:00 in Queensland (UTC+10)
+  const BDAY=Date.UTC(2026,11,12,13,30,0); // 13 Dec 00:00 her time (UTC+10:30)
   function zoned(tz){
     const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'numeric',minute:'numeric',second:'numeric',hour12:false}).formatToParts(new Date());
     const g=t=>+p.find(x=>x.type===t).value;return{h:g('hour')%24,m:g('minute'),s:g('second')};
@@ -150,7 +150,7 @@ button{font:inherit;cursor:pointer}
   }
   const fmt=t=>{const h=t.h%12||12;return `${h}:${String(t.m).padStart(2,'0')} ${t.h<12?'am':'pm'}`};
   function tick(){
-    const her=zoned('Australia/Brisbane'),me=zoned('Asia/Kolkata');
+    const her=zoned('Australia/Adelaide'),me=zoned('Asia/Kolkata');
     face(el('c-her'),her);face(el('c-me'),me);
     el('t-her').textContent=fmt(her);el('t-me').textContent=fmt(me);
     const d=Math.ceil((BDAY-Date.now())/86400000);
