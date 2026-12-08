@@ -39,7 +39,7 @@ button{font:inherit;cursor:pointer}
 .for{color:var(--soft);font-size:15px;margin:0 0 6px}
 .name{font-size:clamp(56px,14vw,112px)}
 .name span{color:var(--gold)}
-.sub{font-size:clamp(26px,5vw,34px);color:var(--rose);margin:8px 0 26px}
+.sub{font-size:clamp(26px,5vw,34px);color:var(--rose);margin:8px 0 10px}
 .card{position:relative;width:min(340px,78vw);margin:0 auto;padding:12px 12px 52px;background:linear-gradient(160deg,#fff6e6,#f5e2c4);border-radius:6px;transform:rotate(-2.5deg);box-shadow:0 30px 60px -20px #000c,0 0 0 1px #f0bf5a66}
 .card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
 .card p{position:absolute;left:0;right:0;bottom:10px;margin:0;color:#5a2440;font-size:24px}
@@ -51,13 +51,85 @@ button{font:inherit;cursor:pointer}
     <p class="for">a little website, for one person only</p>
     <h1 class="name">Kanishka<span>.</span></h1>
     <p class="sub hand" id="sub">your birthday is coming</p>
+  </div>
+</header>
+
+<style>
+.today{padding-top:clamp(20px,4vw,40px);padding-bottom:30px;text-align:center}
+.new{display:inline-block;color:#2a0b1e;background:var(--gold);border-radius:999px;padding:3px 16px;font-weight:800;font-size:14px;margin-bottom:16px}
+.today h2{font-size:clamp(36px,8vw,54px);margin-bottom:12px}
+.today h2 em{font-style:normal;color:var(--rose)}
+.lede{max-width:52ch;margin:0 auto 28px;color:var(--soft)}
+.jar{position:relative;width:min(240px,64vw);aspect-ratio:4/5;margin:0 auto;border:0;padding:0;background:none;display:block}
+.jar svg{width:100%;height:100%;overflow:visible}
+.jar .slip{transition:transform .5s ease,opacity .4s ease}
+.jar .slip.gone{opacity:0;transform:translateY(-40px)}
+.jar:hover .lid,.jar:focus-visible .lid{transform:translate(0,-6px) rotate(-4deg)}
+.lid{transition:transform .3s ease;transform-origin:50% 100%}
+.open{margin-top:22px;min-height:50px;padding:0 28px;border-radius:999px;border:0;background:var(--rose);color:#2a0b1e;font-weight:800;font-size:17px}
+.open:active{transform:scale(.96)}
+.got{margin:10px 0 0;color:var(--soft);font-size:15px}
+.slipcard{max-width:440px;margin:24px auto 0;background:linear-gradient(170deg,#fff6e6,#f6e3c8);color:#3d1530;border-radius:6px;padding:26px 24px 20px;box-shadow:0 24px 50px -24px #000d;transform:rotate(-1deg);opacity:0;translate:0 12px;transition:opacity .45s ease,translate .45s ease}
+.slipcard.show{opacity:1;translate:0 0}
+.slipcard p{margin:0;font-size:clamp(25px,5vw,29px);line-height:1.25}
+.slipcard small{display:block;margin-top:12px;font-family:Nunito,sans-serif;font-size:13px;color:#8a5a72}
+.card2{margin:44px auto 0;transform:rotate(2.5deg)}
+.letter2{text-align:left}
+</style>
+<section class="today wrap" id="day-9">
+  <span class="new">9 December · new</span>
+  <h2>The little <em>things.</em></h2>
+  <p class="lede">We can't do big gestures from five hours away. So here's a jar of the small things instead, the ones I never say out loud often enough. Open one whenever you miss me.</p>
+
+  <button class="jar" id="jar" type="button" aria-label="Open a note from the jar">
+    <svg viewBox="0 0 200 250" aria-hidden="true">
+      <g class="lid"><rect x="52" y="8" width="96" height="24" rx="6" fill="#f0bf5a"/><rect x="52" y="26" width="96" height="6" fill="#c9952f"/></g>
+      <path d="M60 34h80v14c22 10 34 28 34 52v110c0 18-14 32-32 32H58c-18 0-32-14-32-32V100c0-24 12-42 34-52z" fill="#2c1024" stroke="#f0bf5a" stroke-width="3"/>
+      <path d="M44 110c0-14 6-26 18-34" stroke="#f8e9ee" stroke-opacity=".25" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <g id="slips"></g>
+      <path d="M100 128c-6-8-20-6-20 6 0 10 20 20 20 20s20-10 20-20c0-12-14-14-20-6z" fill="#ee8aa8" opacity=".9"/>
+    </svg>
+  </button>
+  <button class="open" id="openBtn" type="button">Open a note</button>
+  <p class="got" id="got" aria-live="polite">12 notes inside</p>
+  <div class="slipcard hand" id="slip" aria-live="polite"><p id="slipText"></p><small id="slipNum"></small></div>
+
+  <figure class="card card2">
+    <img src="photos/kanishka-2.jpg" alt="Kanishka resting her cheek on her hand and smiling">
+    <p class="hand">this face says all twelve</p>
+  </figure>
+
+  <div class="letter hand letter2">
+    <p>Kanishka,</p>
+    <p>We both walked into this a little broken, and somewhere along the way we fixed each other without even noticing. Nobody taught me that love could feel this easy and this heavy at the same time.</p>
+    <p>Loving you isn't only the happy, lovey parts. It comes with fights, bad days, distance, worries about the future. I'll carry every bit of that happily, as long as it's you on the other side of it.</p>
+    <p>Thank you for being exactly who you are, and for choosing me again, every single day.</p>
+    <p class="sig">— Shreya</p>
+  </div>
+</section>
+
+<style>
+.pastwrap{padding:10px max(5vw,18px) 0}
+.past{background:var(--bg2);border:1px solid var(--line);border-radius:22px}
+.past>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:64px}
+.past>summary::-webkit-details-marker{display:none}
+.past>summary small{display:block;color:var(--gold);font-weight:800;font-size:13px}
+.past>summary b{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:22px}
+.past>summary i{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
+.past:not([open])>summary i::after{content:" ▾"}.past[open]>summary i::after{content:" ▴"}
+.pastbody{padding:6px 0 30px;border-top:1px solid var(--line)}
+.pastbody .wrap{padding:0 clamp(12px,3vw,24px)}
+</style>
+<section class="wrap pastwrap" aria-label="Earlier days">
+<details class="past" id="day-8">
+<summary><span><small>8 December</small><b>Two clocks, one us</b></span><i>read again</i></summary>
+<div class="pastbody">
+<div class="wrap" style="text-align:center;padding-top:30px">
     <figure class="card" style="margin-inline:auto">
       <img src="kanishka-1.jpg" alt="Kanishka smiling in a festival outfit with gold jhumkas">
       <p class="hand">my favourite view, from any distance</p>
     </figure>
-    <span class="date">8 December</span>
-  </div>
-</header>
+</div>
 
 <style>
 .clocks{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:center;gap:8px;margin:34px 0 8px}
@@ -128,8 +200,11 @@ button{font:inherit;cursor:pointer}
     <p>Whatever the clock says on your side or mine, I'm with you.</p>
     <p class="sig">— Shreya</p>
   </div>
-  <p class="end">made with love, from 5 hours behind you</p>
 </div>
+</div>
+</details>
+</section>
+<p class="end wrap">made with love, from 5 hours behind you</p>
 
 <script>
 {
@@ -165,6 +240,37 @@ button{font:inherit;cursor:pointer}
     el('cb').textContent=on?'Again':'Close the distance';
     el('cm').textContent=on?lines[k++%lines.length]:'';
   });
+  const NOTES=[
+    "With you I never had to try. No rehearsing, no thinking twice. I was just me from the very first day.",
+    "You worry whether I've eaten before you've even had your own lunch.",
+    "You look after everyone around you, even on the days you're the one who needs looking after.",
+    "I only let you see me angry because I finally know you're not going anywhere. That trust is yours.",
+    "You moved to the other side of the world, alone, for your dreams. I've never been prouder of anyone.",
+    "You're my best friend first. Everything else is a bonus.",
+    "You call me your peace. You have no idea you're mine too.",
+    "The way you panic over the small things and then handle the big ones like it's nothing.",
+    "You put up with my moods, my overthinking and my bad timing, and you still stay.",
+    "You care for me like family does. Sometimes more.",
+    "On the days it feels hardest, you still believe in us. So do I.",
+    "13 December used to be just a date on the calendar. Now it's my favourite day of the year."
+  ];
+  const KEY='k-notes-opened';
+  let opened=[];try{opened=JSON.parse(localStorage.getItem(KEY)||'[]').filter(n=>n>=0&&n<NOTES.length)}catch(e){}
+  const slips=el('slips'),cols=['#ee8aa8','#fff6e6','#f0bf5a'];
+  let sv='';for(let i=0;i<NOTES.length;i++){const x=48+(i%4)*27+(i>>2)%2*12,y=222-Math.floor(i/4)*26,r=(i*37%30)-15;sv+=`<g class="slip${opened.includes(i)?' gone':''}" id="sl${i}"><rect x="${x}" y="${y}" width="30" height="18" rx="3" fill="${cols[i%3]}" transform="rotate(${r} ${x+15} ${y+9})"/></g>`}
+  slips.innerHTML=sv;
+  function counter(){const n=opened.length;el('got').textContent=n===0?'12 notes inside':n<NOTES.length?`${n} of 12 opened`:'All 12 opened. I\u2019ll keep finding more.'}
+  counter();
+  function openNote(){
+    let left=NOTES.map((_,i)=>i).filter(i=>!opened.includes(i));
+    let idx;
+    if(left.length){idx=left[Math.floor(Math.random()*left.length)];opened.push(idx);try{localStorage.setItem(KEY,JSON.stringify(opened))}catch(e){};el('sl'+idx).classList.add('gone')}
+    else idx=opened[Math.floor(Math.random()*opened.length)];
+    const c=el('slip');c.classList.remove('show');
+    setTimeout(()=>{el('slipText').textContent=NOTES[idx];el('slipNum').textContent=`note ${NOTES.indexOf(NOTES[idx])+1} of 12`;c.classList.add('show')},120);
+    counter();
+  }
+  el('jar').addEventListener('click',openNote);el('openBtn').addEventListener('click',openNote);
 }
 </script>
 </body>
