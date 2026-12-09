@@ -76,8 +76,88 @@ button{font:inherit;cursor:pointer}
 .card2{margin:44px auto 0;transform:rotate(2.5deg)}
 .letter2{text-align:left}
 </style>
-<section class="today wrap" id="day-9">
-  <span class="new">9 December · new</span>
+<style>
+.quiz{max-width:560px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px clamp(16px,4vw,28px) 24px;text-align:left}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:14px;margin-bottom:10px}
+.qtop b{color:var(--gold);font-weight:800}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
+.qq{font-family:"Yeseva One",Georgia,serif;font-size:clamp(22px,5vw,27px);line-height:1.2;margin:0 0 16px;color:#fff}
+.opts{display:grid;gap:10px}
+.opt{min-height:50px;text-align:left;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:#1f0b18;color:var(--ink);font-size:16px;transition:background .2s,border-color .2s,transform .15s}
+.opt:hover{border-color:var(--rose)}.opt:active{transform:scale(.98)}
+.opt.no{border-color:#7a3a55;color:var(--soft);animation:shake .35s}
+.opt.yes{background:var(--gold);border-color:var(--gold);color:#2a0b1e;font-weight:800}
+@keyframes shake{25%{translate:-5px 0}75%{translate:5px 0}}
+.qfb{min-height:34px;margin:14px 0 0;font-size:24px;line-height:1.2;color:var(--rose)}
+.next{margin-top:12px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--rose);color:#2a0b1e;font-weight:800;font-size:17px}
+.next[hidden]{display:none}
+.coupons{max-width:560px;margin:30px auto 0}
+.coupons h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:26px;margin:0 0 4px}
+.coupons>p{color:var(--soft);margin:0 0 16px;font-size:15px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.coupon{position:relative;border-radius:12px;padding:14px 14px 12px;text-align:left;min-height:118px;border:2px dashed #f0bf5a55;color:var(--soft);display:flex;flex-direction:column;justify-content:space-between}
+.coupon small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.coupon p{margin:6px 0;font-size:22px;line-height:1.15}
+.coupon span{font-size:12px}
+.coupon.won{background:linear-gradient(160deg,#fff6e6,#f5e2c4);border:2px dashed #c9952f;color:#3d1530;animation:pop .5s ease}
+.coupon.won span{color:#8a5a72}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.card3{margin:44px auto 0;transform:rotate(-2deg)}
+.letter3{text-align:left}
+.past+.past{margin-top:14px}
+</style>
+<section class="today wrap" id="day-10">
+  <span class="new">10 December · new</span>
+  <h2>How well do you know <em>us?</em></h2>
+  <p class="lede">A little test, Miss Know-It-All. Every right answer wins you a coupon, and every coupon is valid the day we're finally in the same place. Wrong answers just mean you try again. I'm not that strict.</p>
+
+  <div class="quiz" id="quiz">
+    <div class="qtop"><span>question <b id="qn">1</b> of 7</span><span class="dots" id="dots"></span></div>
+    <p class="qq" id="qq"></p>
+    <div class="opts" id="opts"></div>
+    <p class="qfb hand" id="qfb" aria-live="polite"></p>
+    <button class="next" id="qnext" type="button" hidden>Next question</button>
+  </div>
+
+  <div class="coupons">
+    <h3>Your coupons</h3>
+    <p id="cnote">Win them here, cash them in when we meet. No expiry date, ever.</p>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+
+  <figure class="card card3">
+    <img src="photos/kanishka-3.jpg" alt="Kanishka with her hand on her cheek and a small half-smile">
+    <p class="hand">the face of someone who knows all the answers</p>
+  </figure>
+
+  <div class="letter hand letter3">
+    <p>Kanishka,</p>
+    <p>You didn't really need a quiz to prove you know us. You know my moods before I say a word, and I know yours from how you say "hi".</p>
+    <p>These coupons are a promise in disguise. Every one of them is something I want to do with you, not over a call, not five hours apart, but right there next to you.</p>
+    <p>Keep them safe. I'm going to honour every single one.</p>
+    <p class="sig">— Shreya</p>
+  </div>
+</section>
+
+
+
+<style>
+.pastwrap{padding:10px max(5vw,18px) 0}
+.past{background:var(--bg2);border:1px solid var(--line);border-radius:22px}
+.past>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:64px}
+.past>summary::-webkit-details-marker{display:none}
+.past>summary small{display:block;color:var(--gold);font-weight:800;font-size:13px}
+.past>summary b{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:22px}
+.past>summary i{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
+.past:not([open])>summary i::after{content:" ▾"}.past[open]>summary i::after{content:" ▴"}
+.pastbody{padding:6px 0 30px;border-top:1px solid var(--line)}
+.pastbody .wrap{padding:0 clamp(12px,3vw,24px)}
+</style>
+<section class="wrap pastwrap" aria-label="Earlier days">
+<details class="past" id="day-9">
+<summary><span><small>9 December</small><b>The little things</b></span><i>read again</i></summary>
+<div class="pastbody">
+<div class="wrap today" style="padding-top:30px">
   <h2>The little <em>things.</em></h2>
   <p class="lede">We can't do big gestures from five hours away. So here's a jar of the small things instead, the ones I never say out loud often enough. Open one whenever you miss me.</p>
 
@@ -106,21 +186,9 @@ button{font:inherit;cursor:pointer}
     <p>Thank you for being exactly who you are, and for choosing me again, every single day.</p>
     <p class="sig">— Shreya</p>
   </div>
-</section>
-
-<style>
-.pastwrap{padding:10px max(5vw,18px) 0}
-.past{background:var(--bg2);border:1px solid var(--line);border-radius:22px}
-.past>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:64px}
-.past>summary::-webkit-details-marker{display:none}
-.past>summary small{display:block;color:var(--gold);font-weight:800;font-size:13px}
-.past>summary b{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:22px}
-.past>summary i{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
-.past:not([open])>summary i::after{content:" ▾"}.past[open]>summary i::after{content:" ▴"}
-.pastbody{padding:6px 0 30px;border-top:1px solid var(--line)}
-.pastbody .wrap{padding:0 clamp(12px,3vw,24px)}
-</style>
-<section class="wrap pastwrap" aria-label="Earlier days">
+</div>
+</div>
+</details>
 <details class="past" id="day-8">
 <summary><span><small>8 December</small><b>Two clocks, one us</b></span><i>read again</i></summary>
 <div class="pastbody">
@@ -271,6 +339,51 @@ button{font:inherit;cursor:pointer}
     counter();
   }
   el('jar').addEventListener('click',openNote);el('openBtn').addEventListener('click',openNote);
+  const QUIZ=[
+    {q:"How many hours ahead of me are you?",o:["3","5","Too many","Depends on my mood"],a:1,c:"One hug, and you decide when it ends",w:["Close, but no.","Technically true. Still wrong.","Ha. Nice try."]},
+    {q:"What do you check on me before you've even had your own lunch?",o:["Whether I've slept","Whether I've eaten","My screen time","Whether I'm still alive"],a:1,c:"You pick every meal for a whole day, no complaints from me",w:["You do that too, but no.","You wish.","Dramatic. No."]},
+    {q:"How do I sign every letter on this site?",o:["Shreyash","S.","Shreya","Your favourite person"],a:2,c:"Breakfast made by me, served to you",w:["Too formal for us.","Too lazy for me.","True, but not the answer."]},
+    {q:"You call me your peace. What are you to me?",o:["My headache","My peace too","My alarm clock","My manager"],a:1,c:"One whole day, phones away, just us",w:["Some days, sure. Not the answer.","Rude. Accurate. Wrong.","Okay, partly true."]},
+    {q:"What are we, before anything else?",o:["Long-distance","Best friends","Each other's problem","Very patient"],a:1,c:"A long walk, anywhere you choose, as long as you want",w:["For now. Not forever.","Ha. Also yes. Still no.","We are, but no."]},
+    {q:"What do we do on the bad days?",o:["Go quiet","Fight about nothing","Stand by each other","Sleep it off"],a:2,c:"One argument you win automatically, no questions asked",w:["Sometimes. But then?","We do that. Then what?","Tempting. Wrong."]},
+    {q:"What's my favourite day of the year?",o:["Any Sunday","Payday","13 December","The day I see you"],a:2,c:"One slow dance, wherever we are when you ask",w:["Good day. Not the one.","Nope, not even close.","Soon, but that's a different answer."]}
+  ];
+  const QK='k-quiz-won';
+  let won=[];try{won=JSON.parse(localStorage.getItem(QK)||'[]').filter(n=>n>=0&&n<QUIZ.length)}catch(e){}
+  function drawCoupons(){
+    el('cgrid').innerHTML=QUIZ.map((x,i)=>won.includes(i)
+      ?`<div class="coupon won"><small>coupon ${i+1}</small><p class="hand">${x.c}</p><span>valid when we meet</span></div>`
+      :`<div class="coupon"><small>coupon ${i+1}</small><p class="hand">?</p><span>answer question ${i+1}</span></div>`).join('');
+    el('cnote').textContent=won.length===QUIZ.length?'All 7 won. Screenshot these. I will be holding you to them, and you to me.':'Win them here, cash them in when we meet. No expiry date, ever.';
+  }
+  let qi=won.length<QUIZ.length?QUIZ.findIndex((_,i)=>!won.includes(i)):0;
+  function showQ(){
+    const x=QUIZ[qi];
+    el('qn').textContent=qi+1;
+    el('dots').innerHTML=QUIZ.map((_,i)=>`<i class="${won.includes(i)?'on':''}"></i>`).join('');
+    el('qq').textContent=x.q;el('qfb').textContent='';el('qnext').hidden=true;
+    el('opts').innerHTML=x.o.map((t,i)=>`<button class="opt" type="button" data-i="${i}">${t}</button>`).join('');
+    if(won.includes(qi)){el('opts').children[x.a].classList.add('yes');[...el('opts').children].forEach(b=>b.disabled=true);el('qfb').textContent='Already won this one.';showNext()}
+  }
+  function showNext(){
+    const b=el('qnext');b.hidden=false;
+    b.textContent=won.length===QUIZ.length&&qi===QUIZ.length-1?'Start again':'Next question';
+  }
+  el('opts').addEventListener('click',e=>{
+    const b=e.target.closest('.opt');if(!b||b.disabled)return;
+    const x=QUIZ[qi],i=+b.dataset.i;
+    if(i===x.a){
+      b.classList.add('yes');[...el('opts').children].forEach(o=>o.disabled=true);
+      if(!won.includes(qi)){won.push(qi);try{localStorage.setItem(QK,JSON.stringify(won))}catch(e){}}
+      el('qfb').textContent=`Correct! Coupon ${qi+1} is yours.`;
+      el('dots').children[qi].classList.add('on');drawCoupons();showNext();
+    }else{
+      b.classList.remove('no');void b.offsetWidth;b.classList.add('no');b.disabled=true;
+      el('qfb').textContent=x.w[x.o.map((_,j)=>j).filter(j=>j!==x.a).indexOf(i)];
+    }
+  });
+  el('qnext').addEventListener('click',()=>{qi=(qi+1)%QUIZ.length;showQ()});
+  drawCoupons();showQ();
 }
 </script>
 </body>
