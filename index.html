@@ -106,8 +106,78 @@ button{font:inherit;cursor:pointer}
 .letter3{text-align:left}
 .past+.past{margin-top:14px}
 </style>
-<section class="today wrap" id="day-10">
-  <span class="new">10 December · new</span>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;text-align:left;margin-top:8px}
+.pc{position:relative;border:0;padding:16px 16px 14px;border-radius:10px;background:linear-gradient(165deg,#fff6e6,#f3dfbf);color:#3d1530;text-align:left;box-shadow:0 18px 36px -20px #000d;min-height:150px;display:flex;flex-direction:column;transition:transform .2s ease}
+.pc:nth-child(odd){transform:rotate(-1.2deg)}.pc:nth-child(even){transform:rotate(1deg)}
+.pc:hover{transform:rotate(0) translateY(-3px)}
+.pc small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a0566f}
+.pc b{display:block;font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:21px;line-height:1.15;margin:4px 0 6px;padding-right:44px}
+.pc p{margin:0;font-family:Caveat,cursive;font-size:22px;line-height:1.15;flex:1}
+.pc .tap{display:block;margin-top:10px;font-size:12px;color:#8a5a72}
+.stamp{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:2px dashed #c9952f66;display:grid;place-items:center;font:800 9px/1.1 Nunito,sans-serif;color:#c9952f99;text-align:center;transform:rotate(-12deg);transition:all .3s ease}
+.pc.on .stamp{border:2px solid #c9952f;background:#f0bf5a;color:#2a0b1e;transform:rotate(-12deg) scale(1.08)}
+.pc.mine{background:linear-gradient(165deg,#fde3ec,#f6cddb)}
+.stamped{margin:16px 0 0;color:var(--soft);font-size:15px}
+.addwish{max-width:520px;margin:30px auto 0;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:20px}
+.addwish label{display:block;font-family:"Yeseva One",Georgia,serif;font-size:22px;margin-bottom:4px}
+.addwish span{display:block;color:var(--soft);font-size:14px;margin-bottom:12px}
+.addrow{display:flex;gap:8px}
+.addrow input{flex:1;min-height:48px;border-radius:999px;border:1px solid var(--line);background:#1f0b18;color:var(--ink);font:inherit;font-size:16px;padding:0 18px}
+.addrow input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.addrow button{min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--rose);color:#2a0b1e;font-weight:800;font-size:16px}
+.card4{margin:44px auto 0;transform:rotate(2deg)}
+.letter4{text-align:left}
+</style>
+<section class="today wrap" id="day-11">
+  <span class="new">11 December · new</span>
+  <h2>Places we'll <em>go.</em></h2>
+  <p class="lede">For now, our dates happen on a screen. So I made us a list for when they don't have to. Tap a card to stamp it, and every stamp is me promising we'll actually do it.</p>
+
+  <div class="cards" id="cards"></div>
+  <p class="stamped" id="stamped" aria-live="polite"></p>
+
+  <div class="addwish">
+    <label for="wish">Add one of yours</label>
+    <span>Anywhere you want to go with me. It goes straight on the list.</span>
+    <form class="addrow" id="wishform"><input id="wish" maxlength="60" placeholder="somewhere, someday…" autocomplete="off"><button type="submit">Add</button></form>
+  </div>
+
+  <figure class="card card4">
+    <img src="photos/kanishka-4.jpg" alt="Kanishka smiling softly at night, in gold jhumkas">
+    <p class="hand">my favourite travel partner, already</p>
+  </figure>
+
+  <div class="letter hand letter4">
+    <p>Kanishka,</p>
+    <p>I don't really care where we go. A beach, a mountain, a crowded market, the corner shop down the road. I just want to stop seeing these places through a camera and start seeing them next to you.</p>
+    <p>Until then, we'll keep doing what we do best: holding on, on both ends of the call. That's the part I'm never worried about.</p>
+    <p>Pack light. I'll carry the rest.</p>
+    <p class="sig">— Shreya</p>
+  </div>
+</section>
+
+
+
+
+
+<style>
+.pastwrap{padding:10px max(5vw,18px) 0}
+.past{background:var(--bg2);border:1px solid var(--line);border-radius:22px}
+.past>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:64px}
+.past>summary::-webkit-details-marker{display:none}
+.past>summary small{display:block;color:var(--gold);font-weight:800;font-size:13px}
+.past>summary b{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:22px}
+.past>summary i{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
+.past:not([open])>summary i::after{content:" ▾"}.past[open]>summary i::after{content:" ▴"}
+.pastbody{padding:6px 0 30px;border-top:1px solid var(--line)}
+.pastbody .wrap{padding:0 clamp(12px,3vw,24px)}
+</style>
+<section class="wrap pastwrap" aria-label="Earlier days">
+<details class="past" id="day-10">
+<summary><span><small>10 December</small><b>How well do you know us?</b></span><i>read again</i></summary>
+<div class="pastbody">
+<div class="wrap today" style="padding-top:30px">
   <h2>How well do you know <em>us?</em></h2>
   <p class="lede">A little test, Miss Know-It-All. Every right answer wins you a coupon, and every coupon is valid the day we're finally in the same place. Wrong answers just mean you try again. I'm not that strict.</p>
 
@@ -137,23 +207,9 @@ button{font:inherit;cursor:pointer}
     <p>Keep them safe. I'm going to honour every single one.</p>
     <p class="sig">— Shreya</p>
   </div>
-</section>
-
-
-
-<style>
-.pastwrap{padding:10px max(5vw,18px) 0}
-.past{background:var(--bg2);border:1px solid var(--line);border-radius:22px}
-.past>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:64px}
-.past>summary::-webkit-details-marker{display:none}
-.past>summary small{display:block;color:var(--gold);font-weight:800;font-size:13px}
-.past>summary b{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:22px}
-.past>summary i{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
-.past:not([open])>summary i::after{content:" ▾"}.past[open]>summary i::after{content:" ▴"}
-.pastbody{padding:6px 0 30px;border-top:1px solid var(--line)}
-.pastbody .wrap{padding:0 clamp(12px,3vw,24px)}
-</style>
-<section class="wrap pastwrap" aria-label="Earlier days">
+</div>
+</div>
+</details>
 <details class="past" id="day-9">
 <summary><span><small>9 December</small><b>The little things</b></span><i>read again</i></summary>
 <div class="pastbody">
@@ -384,6 +440,39 @@ button{font:inherit;cursor:pointer}
   });
   el('qnext').addEventListener('click',()=>{qi=(qi+1)%QUIZ.length;showQ()});
   drawCoupons();showQ();
+  const PLACES=[
+    ["sunrise","A beach at sunrise","You, me, cold toes, and for once the sun comes up at the same time for both of us."],
+    ["food","A street-food crawl","Everything you've been craving, and you finish half of mine too."],
+    ["hills","Somewhere in the mountains","A small cabin, too many blankets, zero network."],
+    ["road","A long drive, no destination","Your playlist, my driving, wrong turns allowed."],
+    ["dinner","A rooftop dinner","Dressed up for once, with nowhere else to be."],
+    ["yours","Your favourite spots","Show me every place you walked alone. This time, with me."],
+    ["mine","Mine too","All the places I keep telling you about on call, in person."],
+    ["night","A night under real stars","Not the ones on this website. The real ones, with you."]
+  ];
+  const PK='k-places-stamped',WK='k-places-mine';
+  let stamped=[],mine=[];
+  try{stamped=JSON.parse(localStorage.getItem(PK)||'[]')}catch(e){}
+  try{mine=JSON.parse(localStorage.getItem(WK)||'[]').filter(x=>typeof x==='string').slice(0,12)}catch(e){}
+  const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function drawPlaces(){
+    const all=PLACES.map(x=>({id:x[0],t:x[1],d:x[2]})).concat(mine.map((t,i)=>({id:'m'+i,t,d:'Your pick. Consider it booked.',mine:1})));
+    el('cards').innerHTML=all.map(x=>{const on=stamped.includes(x.id);return `<button type="button" class="pc${on?' on':''}${x.mine?' mine':''}" data-id="${x.id}" aria-pressed="${on}"><span class="stamp">${on?'PRO-<br>MISED':'tap to<br>stamp'}</span><small>${x.mine?'your wish':'one day'}</small><b>${esc(x.t)}</b><p>${esc(x.d)}</p><span class="tap">${on?'stamped ♥':'not stamped yet'}</span></button>`}).join('');
+    const n=all.filter(x=>stamped.includes(x.id)).length;
+    el('stamped').textContent=n===0?`${all.length} places, waiting for us`:n<all.length?`${n} of ${all.length} stamped`:`All ${all.length} stamped. Now I owe you every one of them.`;
+  }
+  el('cards').addEventListener('click',e=>{
+    const b=e.target.closest('.pc');if(!b)return;const id=b.dataset.id;
+    stamped=stamped.includes(id)?stamped.filter(x=>x!==id):stamped.concat(id);
+    try{localStorage.setItem(PK,JSON.stringify(stamped))}catch(e){}
+    drawPlaces();
+  });
+  el('wishform').addEventListener('submit',e=>{
+    e.preventDefault();const v=el('wish').value.trim();if(!v||mine.length>=12)return;
+    mine.push(v);try{localStorage.setItem(WK,JSON.stringify(mine))}catch(e){}
+    el('wish').value='';drawPlaces();
+  });
+  drawPlaces();
 }
 </script>
 </body>
