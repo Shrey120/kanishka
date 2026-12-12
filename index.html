@@ -129,8 +129,76 @@ button{font:inherit;cursor:pointer}
 .card4{margin:44px auto 0;transform:rotate(2deg)}
 .letter4{text-align:left}
 </style>
-<section class="today wrap" id="day-11">
-  <span class="new">11 December · new</span>
+<style>
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,4vw,26px);max-width:560px;margin:10px auto 0}
+.pol{border:0;padding:10px 10px 46px;background:linear-gradient(160deg,#fff6e6,#f5e2c4);border-radius:4px;box-shadow:0 22px 44px -20px #000d,0 0 0 1px #f0bf5a55;position:relative;transition:transform .3s ease}
+.pol:nth-child(1){transform:rotate(-3deg)}.pol:nth-child(2){transform:rotate(2.5deg) translateY(14px)}.pol:nth-child(3){transform:rotate(2deg)}.pol:nth-child(4){transform:rotate(-2.5deg) translateY(14px)}
+.pol:hover{z-index:2}
+.pol .ph{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:2px;background:#2a1a12}
+.pol img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(1) brightness(.25) contrast(.4) blur(6px);opacity:.35;transition:filter 4.5s ease,opacity 3s ease}
+.pol.dev img{filter:none;opacity:1}
+.pol .hint{position:absolute;inset:0;display:grid;place-items:center;color:#f0bf5acc;font:800 12px/1.3 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:opacity .6s}
+.pol.dev .hint{opacity:0}
+.pol p{position:absolute;left:6px;right:6px;bottom:8px;margin:0;color:#5a2440;font-size:clamp(17px,4.2vw,21px);line-height:1.05;opacity:0;transition:opacity 1s ease 3.5s}
+.pol.dev p{opacity:1}
+.devd{margin:36px 0 0;color:var(--soft);font-size:15px}
+.noticed{max-width:560px;margin:40px auto 0;text-align:left}
+.noticed p{margin:0 0 14px}
+.noticed .big{font-size:20px;color:#fff}
+.letter5{text-align:left}
+</style>
+<section class="today wrap" id="day-12">
+  <span class="new">12 December · new</span>
+  <h2>Some things take time to <em>develop.</em></h2>
+  <p class="lede">You came here this morning and found nothing new. I know. I saw your message. That was the whole idea: today's page was always going to arrive late, because today is about waiting for something and then watching it slowly appear. Like a polaroid. Tap each one, then give it a few seconds.</p>
+
+  <div class="wall" id="wall">
+    <button class="pol" type="button" data-i="0" aria-label="Develop photo 1"><span class="ph"><img src="kanishka-1.jpg" alt="Kanishka smiling in a festival outfit with gold jhumkas"><span class="hint">tap to<br>develop</span></span><p class="hand">the one I open the most</p></button>
+    <button class="pol" type="button" data-i="1" aria-label="Develop photo 2"><span class="ph"><img src="photos/kanishka-2.jpg" alt="Kanishka resting her cheek on her hand and smiling"><span class="hint">tap to<br>develop</span></span><p class="hand">smiling is your default setting</p></button>
+    <button class="pol" type="button" data-i="2" aria-label="Develop photo 3"><span class="ph"><img src="photos/kanishka-3.jpg" alt="Kanishka with her hand on her cheek and a small half-smile"><span class="hint">tap to<br>develop</span></span><p class="hand">the "I'm right" face (you're not)</p></button>
+    <button class="pol" type="button" data-i="3" aria-label="Develop photo 4"><span class="ph"><img src="photos/kanishka-4.jpg" alt="Kanishka smiling softly at night, in gold jhumkas"><span class="hint">tap to<br>develop</span></span><p class="hand">brightest thing in a dark photo</p></button>
+  </div>
+  <p class="devd" id="devd" aria-live="polite">0 of 4 developed</p>
+
+  <div class="noticed">
+    <p class="big">So. How did it feel, opening this and finding nothing waiting for you?</p>
+    <p>That little "wait, where is it?" feeling is my every morning. I wake up and you've already lived half your day without me in it. Five hours of you I'll never get to see.</p>
+    <p>And you noticed within hours, and you came to complain about it. That might be my favourite part of this whole website. Filed under: proof that you missed me.</p>
+    <p>The best things between us were never instant either. They took patience, and showing up again and again, on good days and bad ones. That's what we're good at. We wait for each other, and we're always still there when the picture comes through.</p>
+  </div>
+
+  <div class="letter hand letter5">
+    <p>Kanishka,</p>
+    <p>I'm sorry for the suspense. Actually, I'm not. You looked for me, and that's all I wanted to see.</p>
+    <p>Every one of these photos is a moment I wasn't there for, and I still love them more than anything I've seen in person. Imagine what it'll be like when I'm the one holding the camera.</p>
+    <p>Thank you for waiting. For this page, and for all of it.</p>
+    <p class="sig">— Shreya</p>
+  </div>
+</section>
+
+
+
+
+
+
+
+<style>
+.pastwrap{padding:10px max(5vw,18px) 0}
+.past{background:var(--bg2);border:1px solid var(--line);border-radius:22px}
+.past>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:64px}
+.past>summary::-webkit-details-marker{display:none}
+.past>summary small{display:block;color:var(--gold);font-weight:800;font-size:13px}
+.past>summary b{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:22px}
+.past>summary i{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
+.past:not([open])>summary i::after{content:" ▾"}.past[open]>summary i::after{content:" ▴"}
+.pastbody{padding:6px 0 30px;border-top:1px solid var(--line)}
+.pastbody .wrap{padding:0 clamp(12px,3vw,24px)}
+</style>
+<section class="wrap pastwrap" aria-label="Earlier days">
+<details class="past" id="day-11">
+<summary><span><small>11 December</small><b>Places we'll go</b></span><i>read again</i></summary>
+<div class="pastbody">
+<div class="wrap today" style="padding-top:30px">
   <h2>Places we'll <em>go.</em></h2>
   <p class="lede">For now, our dates happen on a screen. So I made us a list for when they don't have to. Tap a card to stamp it, and every stamp is me promising we'll actually do it.</p>
 
@@ -155,25 +223,9 @@ button{font:inherit;cursor:pointer}
     <p>Pack light. I'll carry the rest.</p>
     <p class="sig">— Shreya</p>
   </div>
-</section>
-
-
-
-
-
-<style>
-.pastwrap{padding:10px max(5vw,18px) 0}
-.past{background:var(--bg2);border:1px solid var(--line);border-radius:22px}
-.past>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:64px}
-.past>summary::-webkit-details-marker{display:none}
-.past>summary small{display:block;color:var(--gold);font-weight:800;font-size:13px}
-.past>summary b{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:22px}
-.past>summary i{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
-.past:not([open])>summary i::after{content:" ▾"}.past[open]>summary i::after{content:" ▴"}
-.pastbody{padding:6px 0 30px;border-top:1px solid var(--line)}
-.pastbody .wrap{padding:0 clamp(12px,3vw,24px)}
-</style>
-<section class="wrap pastwrap" aria-label="Earlier days">
+</div>
+</div>
+</details>
 <details class="past" id="day-10">
 <summary><span><small>10 December</small><b>How well do you know us?</b></span><i>read again</i></summary>
 <div class="pastbody">
@@ -473,6 +525,13 @@ button{font:inherit;cursor:pointer}
     el('wish').value='';drawPlaces();
   });
   drawPlaces();
+  const DK='k-polaroids';let dev=[];
+  try{dev=JSON.parse(localStorage.getItem(DK)||'[]').filter(n=>n>=0&&n<4)}catch(e){}
+  const pols=[...document.querySelectorAll('.pol')];
+  function devCount(){const n=dev.length;el('devd').textContent=n<4?`${n} of 4 developed`:'All four. Worth every second of the wait.'}
+  pols.forEach(b=>{const i=+b.dataset.i;if(dev.includes(i))b.classList.add('dev');
+    b.addEventListener('click',()=>{if(dev.includes(i))return;b.classList.add('dev');dev.push(i);try{localStorage.setItem(DK,JSON.stringify(dev))}catch(e){};setTimeout(devCount,3500)})});
+  devCount();
 }
 </script>
 </body>
