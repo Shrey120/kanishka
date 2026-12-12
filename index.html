@@ -147,8 +147,95 @@ button{font:inherit;cursor:pointer}
 .noticed .big{font-size:20px;color:#fff}
 .letter5{text-align:left}
 </style>
-<section class="today wrap" id="day-12">
-  <span class="new">12 December · new</span>
+<style>
+.cake{display:block;width:min(300px,80vw);margin:6px auto 0;border:0;padding:0;background:none}
+.cake svg{width:100%;height:auto;overflow:visible}
+.fl{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
+.fl.out{animation:none;opacity:0;transform:scale(.2);transition:opacity .35s,transform .35s}
+.smoke{opacity:0}.fl.out+.smoke{animation:smoke 1.4s ease-out forwards}
+@keyframes flick{0%{transform:scale(1,1) rotate(-3deg)}100%{transform:scale(.92,1.08) rotate(3deg)}}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-26px)}}
+.blown{min-height:72px;margin:14px 0 0;font-size:clamp(26px,5.4vw,32px);line-height:1.2;color:var(--rose)}
+.relight{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font-size:15px}
+.relight[hidden]{display:none}
+.burst{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.burst i{position:absolute;bottom:-30px;font-style:normal;animation:up 3.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.film{max-width:380px;margin:46px auto 0}
+.film h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:clamp(28px,6vw,36px);margin:0 0 6px}
+.film>p{color:var(--soft);margin:0 0 16px}
+.reel{padding:10px;background:linear-gradient(160deg,#f0bf5a,#c9952f);border-radius:14px;box-shadow:0 30px 60px -20px #000c}
+.reel video{display:block;width:100%;aspect-ratio:9/16;border-radius:8px;background:#1f0b18}
+.card5{margin:50px auto 0;transform:rotate(-2deg)}
+.letter6{text-align:left}
+</style>
+<section class="today wrap" id="day-13">
+  <span class="new">13 December</span>
+  <h2>Happy birthday, <em>Kanishka.</em></h2>
+  <p class="lede">Six days, six candles, one for every day of this little website. I can't be there to hold the cake, so this one's made of pixels. Tap each flame to blow it out, and don't forget to make a wish.</p>
+
+  <button class="cake" type="button" id="cake" aria-label="Birthday cake with six candles. Tap a flame to blow it out.">
+    <svg viewBox="0 0 300 260" aria-hidden="true">
+      <ellipse cx="150" cy="238" rx="138" ry="16" fill="#00000055"/>
+      <ellipse cx="150" cy="226" rx="132" ry="18" fill="#fff6e6"/>
+      <rect x="40" y="150" width="220" height="76" rx="10" fill="#ee8aa8"/>
+      <rect x="40" y="150" width="220" height="16" fill="#f6a9c0"/>
+      <path d="M40 166q14 14 27 0t28 0 27 0 28 0 27 0 28 0 27 0 28 0" fill="none" stroke="#fff6e6" stroke-width="6" stroke-linecap="round"/>
+      <rect x="62" y="96" width="176" height="58" rx="10" fill="#f5e2c4"/>
+      <path d="M62 108q11 12 22 0t22 0 22 0 22 0 22 0 22 0 22 0 22 0" fill="none" stroke="#f0bf5a" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#ee8aa8"><circle cx="90" cy="134" r="4"/><circle cx="130" cy="138" r="4"/><circle cx="170" cy="134" r="4"/><circle cx="210" cy="138" r="4"/></g>
+      <g id="candles"></g>
+    </svg>
+  </button>
+  <p class="blown hand" id="blown" aria-live="polite">6 candles still burning</p>
+  <button class="relight" type="button" id="relight" hidden>light them again</button>
+
+  <div class="film">
+    <h3>I love every version of you</h3>
+    <div class="reel"><video src="photos/film.mp4" poster="photos/film-poster.jpg" controls playsinline preload="metadata"></video></div>
+  </div>
+
+  <figure class="card card5">
+    <img src="photos/kanishka-5.jpg" alt="Kanishka and me in a mirror selfie, her smiling up at me">
+    <p class="hand">my favourite place: next to you</p>
+  </figure>
+
+  <div class="letter hand letter6">
+    <p>Kanishka,</p>
+    <p>Happy birthday, my love.</p>
+    <p>I know there's an empty space next to you today, and I know it's the one place you wanted me. I know it hurt enough to bring tears. I'm so sorry I'm not there to wipe them away myself.</p>
+    <p>I won't pretend I feel it exactly the way you do. That ache is yours, and one day it'll be my turn to feel it fully. But I feel enough of it to know what it means: of everyone in the world, on your day, the person you wanted was me.</p>
+    <p>So hear me properly. I'm not missing from today. I'm in every candle you just blew out, every picture in that film, every word on this page. I'm here with you, always. No distance gets to change that.</p>
+    <p>I love you so much it doesn't fit anywhere. Not in a letter, not on a website, not across five hours. When I think about my life, there's no other word for it except us.</p>
+    <p>So smile for me today. Let people spoil you. And next birthday, I'm the one standing right beside you when you blow out the candles.</p>
+    <p>Happy birthday, Kanishka. You're my whole world.</p>
+    <p class="sig">— Shreya</p>
+  </div>
+</section>
+
+
+
+
+
+
+
+<style>
+.pastwrap{padding:10px max(5vw,18px) 0}
+.past{background:var(--bg2);border:1px solid var(--line);border-radius:22px}
+.past>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:64px}
+.past>summary::-webkit-details-marker{display:none}
+.past>summary small{display:block;color:var(--gold);font-weight:800;font-size:13px}
+.past>summary b{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:22px}
+.past>summary i{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
+.past:not([open])>summary i::after{content:" ▾"}.past[open]>summary i::after{content:" ▴"}
+.pastbody{padding:6px 0 30px;border-top:1px solid var(--line)}
+.pastbody .wrap{padding:0 clamp(12px,3vw,24px)}
+</style>
+<section class="wrap pastwrap" aria-label="Earlier days">
+<details class="past" id="day-12">
+<summary><span><small>12 December</small><b>Some things take time to develop</b></span><i>read again</i></summary>
+<div class="pastbody">
+<div class="wrap today" style="padding-top:30px">
   <h2>Some things take time to <em>develop.</em></h2>
   <p class="lede">You came here this morning and found nothing new. I know. I saw your message. That was the whole idea: today's page was always going to arrive late, because today is about waiting for something and then watching it slowly appear. Like a polaroid. Tap each one, then give it a few seconds.</p>
 
@@ -174,27 +261,9 @@ button{font:inherit;cursor:pointer}
     <p>Thank you for waiting. For this page, and for all of it.</p>
     <p class="sig">— Shreya</p>
   </div>
-</section>
-
-
-
-
-
-
-
-<style>
-.pastwrap{padding:10px max(5vw,18px) 0}
-.past{background:var(--bg2);border:1px solid var(--line);border-radius:22px}
-.past>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:64px}
-.past>summary::-webkit-details-marker{display:none}
-.past>summary small{display:block;color:var(--gold);font-weight:800;font-size:13px}
-.past>summary b{font-family:"Yeseva One",Georgia,serif;font-weight:400;font-size:22px}
-.past>summary i{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
-.past:not([open])>summary i::after{content:" ▾"}.past[open]>summary i::after{content:" ▴"}
-.pastbody{padding:6px 0 30px;border-top:1px solid var(--line)}
-.pastbody .wrap{padding:0 clamp(12px,3vw,24px)}
-</style>
-<section class="wrap pastwrap" aria-label="Earlier days">
+</div>
+</div>
+</details>
 <details class="past" id="day-11">
 <summary><span><small>11 December</small><b>Places we'll go</b></span><i>read again</i></summary>
 <div class="pastbody">
@@ -532,6 +601,18 @@ button{font:inherit;cursor:pointer}
   pols.forEach(b=>{const i=+b.dataset.i;if(dev.includes(i))b.classList.add('dev');
     b.addEventListener('click',()=>{if(dev.includes(i))return;b.classList.add('dev');dev.push(i);try{localStorage.setItem(DK,JSON.stringify(dev))}catch(e){};setTimeout(devCount,3500)})});
   devCount();
+  const CK='k-candles';let out=[];
+  try{out=JSON.parse(localStorage.getItem(CK)||'[]').filter(n=>n>=0&&n<6)}catch(e){}
+  let cs='';for(let i=0;i<6;i++){const x=88+i*25,y=i%2?62:56;cs+=`<rect x="${x-4}" y="${y}" width="8" height="${98-y}" rx="3" fill="${i%2?'#f0bf5a':'#fff6e6'}"/><rect x="${x-4}" y="${y+10}" width="8" height="5" fill="#ee8aa8"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y-6}" stroke="#3d1530" stroke-width="1.5"/><path class="fl${out.includes(i)?' out':''}" data-i="${i}" d="M${x} ${y-30}c7 9 9 15 0 23c-9-8-7-14 0-23z" fill="#f0bf5a" stroke="#fff6e6" stroke-width="1"/><circle class="smoke" cx="${x}" cy="${y-14}" r="5" fill="#d9b9c6"/>`}
+  el('candles').innerHTML=cs;
+  function cakeMsg(burst){const n=6-out.length;
+    el('blown').textContent=n===6?'6 candles still burning':n>0?`${n} to go…`:'Wish made. Whatever it was, I\u2019m already working on it.';
+    el('relight').hidden=n>0;
+    if(!n&&burst){const b=document.createElement('div');b.className='burst';let h='';for(let i=0;i<34;i++)h+=`<i style="left:${Math.random()*100}%;font-size:${16+Math.random()*22}px;color:${['#f0bf5a','#ee8aa8','#fff6e6'][i%3]};animation-delay:${(Math.random()*1.2).toFixed(2)}s">${i%4?'\u2665':'\u2726'}</i>`;b.innerHTML=h;document.body.appendChild(b);setTimeout(()=>b.remove(),5000)}}
+  function blow(i){if(out.includes(i))return;out.push(i);try{localStorage.setItem(CK,JSON.stringify(out))}catch(e){};document.querySelector(`.fl[data-i="${i}"]`).classList.add('out');cakeMsg(true)}
+  el('cake').addEventListener('click',e=>{const f=e.target.closest('.fl');if(f)return blow(+f.dataset.i);const left=[0,1,2,3,4,5].filter(i=>!out.includes(i));if(left.length)blow(left[0])});
+  el('relight').addEventListener('click',()=>{out=[];try{localStorage.setItem(CK,'[]')}catch(e){};document.querySelectorAll('.fl').forEach(f=>f.classList.remove('out'));cakeMsg()});
+  cakeMsg();
 }
 </script>
 </body>
