@@ -457,7 +457,6 @@ button{font:inherit;cursor:pointer}
   let s='';for(let i=0;i<40;i++)s+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*4).toFixed(2)}s"></i>`;
   el('sky').innerHTML=s;
 
-  const BDAY=Date.UTC(2026,11,12,13,30,0); // 13 Dec 00:00 her time (UTC+10:30)
   function zoned(tz){
     const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'numeric',minute:'numeric',second:'numeric',hour12:false}).formatToParts(new Date());
     const g=t=>+p.find(x=>x.type===t).value;return{h:g('hour')%24,m:g('minute'),s:g('second')};
@@ -473,8 +472,7 @@ button{font:inherit;cursor:pointer}
     const her=zoned('Australia/Adelaide'),me=zoned('Asia/Kolkata');
     face(el('c-her'),her);face(el('c-me'),me);
     el('t-her').textContent=fmt(her);el('t-me').textContent=fmt(me);
-    const d=Math.ceil((BDAY-Date.now())/86400000);
-    el('sub').textContent=d>1?`${d} days till your birthday`:d===1?'your birthday is tomorrow':'happy birthday, Kanishka';
+    el('sub').textContent='happy birthday, Kanishka';
   }
   tick();setInterval(tick,1000);
 
